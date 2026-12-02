@@ -3,7 +3,7 @@ using Avalonia.Input;
 
 namespace Inanna.Controls;
 
-public sealed class InannaCalendarDatePicker : CalendarDatePicker
+public sealed class ICalendarDatePicker : CalendarDatePicker
 {
     protected override void OnPointerWheelChanged(PointerWheelEventArgs e) { }
 }

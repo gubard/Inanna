@@ -4,8 +4,8 @@
   xmlns:c="clr-namespace:Inanna.Controls"
 >
   <ControlTheme
-    x:Key="{x:Type c:InannaCalendarDatePicker}"
-    TargetType="c:InannaCalendarDatePicker"
+    x:Key="{x:Type c:ICalendarDatePicker}"
+    TargetType="c:ICalendarDatePicker"
     BasedOn="{StaticResource {x:Type CalendarDatePicker}}"
   />
 </ResourceDictionary>
