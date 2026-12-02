@@ -18,7 +18,8 @@
         <MergeResourceInclude Source="IntegersSelectorControl.axaml" />
         <MergeResourceInclude Source="BusyAreaControl.axaml" />
         <MergeResourceInclude Source="Resources.axaml" />
-        <MergeResourceInclude Source="InannaCalendarDatePicker.axaml" />
+        <MergeResourceInclude Source="ICalendarDatePicker.axaml" />
+        <MergeResourceInclude Source="IComboBox.axaml" />
       </ResourceDictionary.MergedDictionaries>
     </ResourceDictionary>
   </Styles.Resources>
@@ -33,7 +34,6 @@
   <StyleInclude Source="Rectangle.axaml" />
   <StyleInclude Source="TextBlock.axaml" />
   <StyleInclude Source="CalendarDatePicker.axaml" />
-  <StyleInclude Source="ComboBox.axaml" />
   <StyleInclude Source="Layoutable.axaml" />
   <StyleInclude Source="Button.axaml" />
   <StyleInclude Source="StackPanel.axaml" />

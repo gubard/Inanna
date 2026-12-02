@@ -1,0 +1,14 @@
+<ResourceDictionary
+    xmlns="https://github.com/avaloniaui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:c="clr-namespace:Inanna.Controls"
+>
+    <ControlTheme
+        x:Key="{x:Type c:IComboBox}"
+        TargetType="c:IComboBox"
+        BasedOn="{StaticResource {x:Type ComboBox}}"
+    >
+        <Setter Property="Margin" Value="5"/>
+        <Setter Property="HorizontalAlignment" Value="Stretch"/>
+    </ControlTheme>
+</ResourceDictionary>
