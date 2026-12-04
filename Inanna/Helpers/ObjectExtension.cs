@@ -1,9 +1,15 @@
 using Avalonia.Collections;
+using Inanna.Models;
 
 namespace Inanna.Helpers;
 
 public static class ObjectExtension
 {
+    public static IsSelectedNotify<T> ToSelected<T>(this T value)
+    {
+        return new IsSelectedNotify<T>(value);
+    }
+
     public static void AddSorted<T, TKey>(
         this AvaloniaList<T> list,
         T item,
