@@ -1,4 +1,3 @@
-using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
 using Inanna.Models;
 using Inanna.Services;
@@ -39,9 +38,6 @@ public sealed partial class NavigationBarViewModel : ViewModelBase
         };
 
     private readonly INavigator _navigator;
-
-    [ObservableProperty]
-    public partial bool ShowPane { get; set; }
 
     [RelayCommand]
     private async Task BackAsync(CancellationToken ct)

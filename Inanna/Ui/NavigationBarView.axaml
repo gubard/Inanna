@@ -15,12 +15,10 @@
   <Grid ColumnDefinitions="Auto,*">
     <StackPanel Grid.Column="0" Classes="horizontal">
       <Button
-        IsVisible="{Binding ShowPane}"
         Content="{f:SymbolIcon PanelLeft}"
         Command="{Binding Commands.ShowPaneCommand}"
       />
       <Button
-        IsVisible="{Binding ShowPane}"
         Content="{f:SymbolIcon ArrowHookUpLeft}"
         Command="{Binding BackCommand}"
         IsEnabled="{Binding IsCanBack}"
