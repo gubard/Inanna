@@ -97,7 +97,7 @@ public abstract class Commands
     }
 
     protected Lazy<ICommand> CreateLazyCommand<T>(
-        Func<T, CancellationToken, ConfiguredValueTaskAwaitable<Result<T>>> func,
+        Func<T, CancellationToken, ConfiguredValueTaskAwaitable<Result>> func,
         bool isBackground = false,
         bool canCancel = true
     )
@@ -111,7 +111,7 @@ public abstract class Commands
     }
 
     protected Lazy<ICommand> CreateLazyCommand<T>(
-        Func<T, CancellationToken, ValueTask<Result<T>>> func,
+        Func<T, CancellationToken, ValueTask<Result>> func,
         bool isBackground = false,
         bool canCancel = true
     )
@@ -162,7 +162,7 @@ public sealed class InannaCommands : Commands
                 {
                     Dispatcher.UIThread.Post(() => state.Mode = ServiceMode.Offline);
 
-                    return state;
+                    return Result.Ok;
                 }
 
                 var result = await state.HealthCheckAsync(ct);
@@ -174,7 +174,7 @@ public sealed class InannaCommands : Commands
 
                 await ServiceProvider.GetService<INavigator>().RefreshCurrentViewAsync(ct);
 
-                return state;
+                return Result.Ok;
             }
         );
     }

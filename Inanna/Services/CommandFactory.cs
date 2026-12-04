@@ -46,14 +46,14 @@ public interface ICommandFactory
     );
 
     ICommand CreateCommand<T>(
-        Func<T, CancellationToken, ConfiguredValueTaskAwaitable<Result<T>>> func,
+        Func<T, CancellationToken, ConfiguredValueTaskAwaitable<Result>> func,
         bool isBackground = false,
         bool canCancel = true
     )
         where T : notnull;
 
     ICommand CreateCommand<T>(
-        Func<T, CancellationToken, ValueTask<Result<T>>> func,
+        Func<T, CancellationToken, ValueTask<Result>> func,
         bool isBackground = false,
         bool canCancel = true
     )
@@ -207,7 +207,7 @@ public sealed class CommandFactory : ICommandFactory
     }
 
     public ICommand CreateCommand<T>(
-        Func<T, CancellationToken, ConfiguredValueTaskAwaitable<Result<T>>> func,
+        Func<T, CancellationToken, ConfiguredValueTaskAwaitable<Result>> func,
         bool isBackground = false,
         bool canCancel = true
     )
@@ -233,7 +233,7 @@ public sealed class CommandFactory : ICommandFactory
     }
 
     public ICommand CreateCommand<T>(
-        Func<T, CancellationToken, ValueTask<Result<T>>> func,
+        Func<T, CancellationToken, ValueTask<Result>> func,
         bool isBackground = false,
         bool canCancel = true
     )
