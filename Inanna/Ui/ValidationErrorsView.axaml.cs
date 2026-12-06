@@ -2,6 +2,7 @@
 using Avalonia.Input.Platform;
 using Avalonia.Interactivity;
 using Avalonia.Threading;
+using Avalonia.VisualTree;
 using Gaia.Helpers;
 using Gaia.Models;
 
@@ -32,16 +33,16 @@ public sealed partial class ValidationErrorsView : UserControl
 
         Dispatcher.Post(
             () =>
-                clipboard
-                    .SetTextAsync(
-                        ValidationErrorsItemsControl
-                            .Items.OfType<SelectableTextBlock>()
-                            .Select(x => x.Text)
-                            .WhereNotNull()
-                            .JoinString(Environment.NewLine)
-                    )
-                    .GetAwaiter()
-                    .GetResult(),
+            {
+                var text = ValidationErrorsItemsControl
+                    .GetVisualDescendants()
+                    .OfType<SelectableTextBlock>()
+                    .Select(x => x.Text)
+                    .WhereNotNull()
+                    .JoinString(Environment.NewLine);
+
+                clipboard.SetTextAsync(text).GetAwaiter().GetResult();
+            },
             DispatcherPriority.Background
         );
     }
