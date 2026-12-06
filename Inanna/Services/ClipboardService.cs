@@ -28,11 +28,11 @@ public sealed class AvaloniaClipboardService : IClipboardService
 
     private async ValueTask SetTextCore(string? text, CancellationToken ct)
     {
-        var topLevel = _app.GetTopLevel().ThrowIfNull();
+        var topLevel = _app.GetTopLevel().ThrowIfNull("TopLevel");
         ct.ThrowIfCancellationRequested();
 
         await Dispatcher.UIThread.InvokeAsync(async () =>
-            await topLevel.Clipboard.ThrowIfNull().SetTextAsync(text)
+            await topLevel.Clipboard.ThrowIfNull("Clipboard").SetTextAsync(text)
         );
     }
 }
