@@ -205,16 +205,19 @@ public sealed class NotificationPanel : ContentControl
 
     private IList GetOrCreateList(StyledProperty<IList?> listProperty)
     {
-        var list = GetValue(listProperty);
-
-        if (list is not null)
+        return Dispatcher.Invoke(() =>
         {
+            var list = GetValue(listProperty);
+
+            if (list is not null)
+            {
+                return list;
+            }
+
+            list = new AvaloniaList<object>();
+            SetValue(listProperty, list);
+
             return list;
-        }
-
-        list = new AvaloniaList<object>();
-        SetValue(listProperty, list);
-
-        return list;
+        });
     }
 }

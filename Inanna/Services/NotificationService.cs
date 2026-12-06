@@ -1,3 +1,4 @@
+using Avalonia.Threading;
 using Gaia.Helpers;
 using Inanna.Controls;
 using Inanna.Models;
@@ -20,13 +21,18 @@ public sealed class NotificationService : INotificationService
 
     public void ShowNotification(object content, NotificationType type)
     {
-        var notification = new NotificationControl { Type = type, Content = content };
-
-        notification.Command = _commandFactory.CreateCommand(_ =>
+        var notification = Dispatcher.UIThread.Invoke(() =>
         {
-            NotificationPanel.CloseNotification(_identifier, notification);
+            var control = new NotificationControl { Type = type, Content = content };
 
-            return TaskHelper.ConfiguredCompletedTask;
+            control.Command = _commandFactory.CreateCommand(_ =>
+            {
+                NotificationPanel.CloseNotification(_identifier, control);
+
+                return TaskHelper.ConfiguredCompletedTask;
+            });
+
+            return control;
         });
 
         NotificationPanel.ShowNotification(
