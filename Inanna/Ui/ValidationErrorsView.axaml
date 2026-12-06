@@ -13,13 +13,13 @@
 >
   <Panel>
     <ScrollViewer Classes="vertical">
-      <ItemsControl ItemsSource="{Binding ValidationErrors}" />
+      <ItemsControl x:Name="ValidationErrorsItemsControl" ItemsSource="{Binding ValidationErrors}" />
     </ScrollViewer>
 
     <Button
       Classes="mini align-right-top p-5"
       Content="{m:SymbolIcon Copy}"
-      Command="{Binding CopyCommand}"
+      Click="CopyButtonOnClick"
     />
   </Panel>
 </UserControl>

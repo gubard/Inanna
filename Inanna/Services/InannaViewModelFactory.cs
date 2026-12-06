@@ -68,11 +68,7 @@ public sealed class InannaViewModelFactory : IInannaViewModelFactory
 
     public ValidationErrorsViewModel CreateValidationErrors(params Span<ValidationError> errors)
     {
-        return new(
-            _serviceProvider.GetService<IClipboardService>(),
-            _serviceProvider.GetService<ViewModelServices>(),
-            errors
-        );
+        return new(_serviceProvider.GetService<ViewModelServices>(), errors);
     }
 
     public ExceptionViewModel CreateException(params Span<Exception> exceptions)
