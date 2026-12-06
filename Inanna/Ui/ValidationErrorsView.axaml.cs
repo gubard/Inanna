@@ -32,13 +32,16 @@ public sealed partial class ValidationErrorsView : UserControl
 
         Dispatcher.Post(
             () =>
-                clipboard.SetTextAsync(
-                    ValidationErrorsItemsControl
-                        .Items.OfType<SelectableTextBlock>()
-                        .Select(x => x.Text)
-                        .WhereNotNull()
-                        .JoinString(Environment.NewLine)
-                ),
+                clipboard
+                    .SetTextAsync(
+                        ValidationErrorsItemsControl
+                            .Items.OfType<SelectableTextBlock>()
+                            .Select(x => x.Text)
+                            .WhereNotNull()
+                            .JoinString(Environment.NewLine)
+                    )
+                    .GetAwaiter()
+                    .GetResult(),
             DispatcherPriority.Background
         );
     }
