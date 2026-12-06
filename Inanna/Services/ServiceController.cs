@@ -39,12 +39,7 @@ public sealed class ServiceController : IServiceController
             .WhereNotNull()
             .ToArray();
 
-        if (errors.Length != 0)
-        {
-            return new ValidationErrors(errors);
-        }
-
-        return Result.Ok;
+        return errors.ToResult();
     }
 
     private readonly IEnumerable<IUiService> _uiServices;
