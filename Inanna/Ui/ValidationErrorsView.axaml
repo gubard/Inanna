@@ -13,7 +13,10 @@
 >
   <Panel>
     <ScrollViewer Classes="vertical">
-      <ItemsControl x:Name="ValidationErrorsItemsControl" ItemsSource="{Binding ValidationErrors}" />
+      <ItemsControl
+        x:Name="ValidationErrorsItemsControl"
+        ItemsSource="{Binding ValidationErrors}"
+      />
     </ScrollViewer>
 
     <Button

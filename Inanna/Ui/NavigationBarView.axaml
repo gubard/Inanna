@@ -14,10 +14,7 @@
 >
   <Grid ColumnDefinitions="Auto,*">
     <StackPanel Grid.Column="0" Classes="horizontal">
-      <Button
-        Content="{f:SymbolIcon PanelLeft}"
-        Command="{Binding Commands.ShowPaneCommand}"
-      />
+      <Button Content="{f:SymbolIcon PanelLeft}" Command="{Binding Commands.ShowPaneCommand}" />
       <Button
         Content="{f:SymbolIcon ArrowHookUpLeft}"
         Command="{Binding BackCommand}"
