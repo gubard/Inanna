@@ -25,3 +25,26 @@ public sealed class HasFlagConverter : IValueConverter
         throw new NotSupportedException();
     }
 }
+
+public sealed class NotHasFlagConverter : IValueConverter
+{
+    public static readonly NotHasFlagConverter Instance = new();
+
+    public object? Convert(object? value, Type targetType, object? parameter, CultureInfo culture)
+    {
+        var flags = System.Convert.ToUInt64(value);
+        var flag = System.Convert.ToUInt64(parameter);
+
+        return (flags & flag) != flag;
+    }
+
+    public object? ConvertBack(
+        object? value,
+        Type targetType,
+        object? parameter,
+        CultureInfo culture
+    )
+    {
+        throw new NotSupportedException();
+    }
+}
