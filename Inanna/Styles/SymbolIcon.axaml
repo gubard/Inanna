@@ -8,4 +8,8 @@
     <Setter Property="HorizontalAlignment" Value="Center" />
     <Setter Property="VerticalAlignment" Value="Center" />
   </Style>
+
+  <Style Selector="TextBox f|SymbolIcon">
+    <Setter Property="Margin" Value="8" />
+  </Style>
 </Styles>

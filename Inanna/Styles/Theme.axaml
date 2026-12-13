@@ -49,4 +49,5 @@
   <StyleInclude Source="TableViewCell.axaml" />
   <StyleInclude Source="GroupBox.axaml" />
   <StyleInclude Source="SelectableTextBlock.axaml" />
+  <StyleInclude Source="ComboBox.axaml" />
 </Styles>
