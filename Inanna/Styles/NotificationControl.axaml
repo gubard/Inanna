@@ -22,42 +22,42 @@
     </Setter>
 
     <Style Selector="^ /template/ Border#PART_Border">
-      <Setter Property="Background" Value="{DynamicResource NotificationCardBackgroundBrush}" />
+      <Setter Property="Background" Value="{DynamicResource SystemControlPageBackgroundChromeLowBrush}" />
       <Setter Property="BorderThickness" Value="5,0,0,0" />
     </Style>
 
     <Style Selector="^:info /template/ Border#PART_Border">
       <Setter
         Property="BorderBrush"
-        Value="{DynamicResource NotificationCardInformationBackgroundBrush}"
+        Value="{DynamicResource NotificationCardInformationalSeverityIconBackground}"
       />
     </Style>
 
     <Style Selector="^:error /template/ Border#PART_Border">
       <Setter
         Property="BorderBrush"
-        Value="{DynamicResource NotificationCardErrorBackgroundBrush}"
+        Value="{DynamicResource NotificationCardErrorSeverityIconBackground}"
       />
     </Style>
 
     <Style Selector="^:progress /template/ Border#PART_Border">
       <Setter
         Property="BorderBrush"
-        Value="{DynamicResource NotificationCardProgressBackgroundBrush}"
+        Value="{DynamicResource NotificationCardProgressSeverityIconBackground}"
       />
     </Style>
 
     <Style Selector="^:success /template/ Border#PART_Border">
       <Setter
         Property="BorderBrush"
-        Value="{DynamicResource NotificationCardSuccessBackgroundBrush}"
+        Value="{DynamicResource NotificationCardSuccessSeverityIconBackground}"
       />
     </Style>
 
     <Style Selector="^:warning /template/ Border#PART_Border">
       <Setter
         Property="BorderBrush"
-        Value="{DynamicResource NotificationCardWarningBackgroundBrush}"
+        Value="{DynamicResource NotificationCardWarningSeverityIconBackground}"
       />
     </Style>
   </ControlTheme>
