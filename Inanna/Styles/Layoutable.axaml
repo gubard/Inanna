@@ -70,6 +70,11 @@
     <Setter Property="VerticalAlignment" Value="Bottom" />
   </Style>
 
+  <Style Selector=":is(Layoutable).align-left-stretch">
+    <Setter Property="HorizontalAlignment" Value="Left" />
+    <Setter Property="VerticalAlignment" Value="Stretch" />
+  </Style>
+
   <Style Selector=":is(Layoutable).align-left-top">
     <Setter Property="HorizontalAlignment" Value="Left" />
     <Setter Property="VerticalAlignment" Value="Top" />
