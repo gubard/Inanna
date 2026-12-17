@@ -13,7 +13,7 @@
   IsVisible="{Binding IsHeaderVisible}"
 >
   <Grid ColumnDefinitions="Auto,*">
-    <StackPanel Grid.Column="0" Classes="horizontal">
+    <StackPanel Grid.Column="0" Classes="horizontal align-left-top">
       <Button Content="{f:SymbolIcon PanelLeft}" Command="{Binding Commands.ShowPaneCommand}" />
       <Button
         Content="{f:SymbolIcon ArrowHookUpLeft}"
