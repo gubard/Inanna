@@ -6,9 +6,5 @@
   <ControlTheme
     x:Key="{x:Type c:IComboBox}"
     TargetType="c:IComboBox"
-    BasedOn="{StaticResource {x:Type ComboBox}}"
-  >
-    <Setter Property="Margin" Value="5" />
-    <Setter Property="HorizontalAlignment" Value="Stretch" />
-  </ControlTheme>
+    BasedOn="{StaticResource {x:Type ComboBox}}"/>
 </ResourceDictionary>

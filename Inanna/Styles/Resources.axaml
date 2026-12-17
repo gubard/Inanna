@@ -1,6 +1,8 @@
 ﻿<ResourceDictionary
   xmlns="https://github.com/avaloniaui"
   xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+  xmlns:s="clr-namespace:System;assembly=System.Runtime"
 >
   <Thickness x:Key="ExpanderContentPadding">0</Thickness>
+  <s:Double x:Key="LineHeight">43.0</s:Double>
 </ResourceDictionary>

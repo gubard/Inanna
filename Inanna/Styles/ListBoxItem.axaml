@@ -4,6 +4,7 @@
 >
   <Style Selector="ListBoxItem">
     <Setter Property="CornerRadius" Value="5" />
+    <Setter Property="MinHeight" Value="{DynamicResource LineHeight}" />
     <Setter Property="Margin" Value="3" />
     <Setter
       Property="Background"

@@ -40,6 +40,10 @@
     <Setter Property="VerticalAlignment" Value="Top" />
   </Style>
 
+  <Style Selector=":is(Layoutable).align-top">
+    <Setter Property="VerticalAlignment" Value="Top" />
+  </Style>
+
   <Style Selector=":is(Layoutable).align-center-bottom">
     <Setter Property="HorizontalAlignment" Value="Center" />
     <Setter Property="VerticalAlignment" Value="Bottom" />
