@@ -22,7 +22,10 @@
     </Setter>
 
     <Style Selector="^ /template/ Border#PART_Border">
-      <Setter Property="Background" Value="{DynamicResource SystemControlPageBackgroundChromeLowBrush}" />
+      <Setter
+        Property="Background"
+        Value="{DynamicResource SystemControlPageBackgroundChromeLowBrush}"
+      />
       <Setter Property="BorderThickness" Value="5,0,0,0" />
     </Style>
 
