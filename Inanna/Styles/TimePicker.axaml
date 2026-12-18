@@ -1,0 +1,17 @@
+<Styles
+  xmlns="https://github.com/avaloniaui"
+  xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+>
+  <Style Selector="TimePicker">
+    <Setter Property="Margin" Value="5" />
+    <Setter Property="MinHeight" Value="{DynamicResource LineHeight}" />
+  </Style>
+
+  <Style Selector="TimePicker /template/ TextBlock#PART_HourTextBlock">
+    <Setter Property="VerticalAlignment" Value="Center" />
+  </Style>
+
+  <Style Selector="TimePicker /template/ TextBlock#PART_MinuteTextBlock">
+    <Setter Property="VerticalAlignment" Value="Center" />
+  </Style>
+</Styles>

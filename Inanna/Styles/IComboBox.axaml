@@ -6,5 +6,6 @@
   <ControlTheme
     x:Key="{x:Type c:IComboBox}"
     TargetType="c:IComboBox"
-    BasedOn="{StaticResource {x:Type ComboBox}}"/>
+    BasedOn="{StaticResource {x:Type ComboBox}}"
+  />
 </ResourceDictionary>

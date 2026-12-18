@@ -24,6 +24,7 @@
     </ResourceDictionary>
   </Styles.Resources>
 
+  <StyleInclude Source="TimePicker.axaml" />
   <StyleInclude Source="CheckBox.axaml" />
   <StyleInclude Source="Expander.axaml" />
   <StyleInclude Source="ToggleButton.axaml" />
