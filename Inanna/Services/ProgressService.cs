@@ -19,13 +19,19 @@ public sealed partial class ProgressService : ObservableObject, IProgressService
 {
     public void AddProgress(ProgressItem item)
     {
-        _items.Add(item);
-        item.PropertyChanged += OnCurrentValueChanged;
-        UpdateValues();
-        Status = _items
-            .Select(x => x.Status)
-            .Where(x => !x.IsNullOrWhiteSpace())
-            .JoinString(Environment.NewLine);
+        Dispatcher.UIThread.Post(
+            () =>
+            {
+                _items.Add(item);
+                item.PropertyChanged += OnCurrentValueChanged;
+                UpdateValues();
+                Status = _items
+                    .Select(x => x.Status)
+                    .Where(x => !x.IsNullOrWhiteSpace())
+                    .JoinString(Environment.NewLine);
+            },
+            DispatcherPriority.Background
+        );
     }
 
     [ObservableProperty]
@@ -59,35 +65,32 @@ public sealed partial class ProgressService : ObservableObject, IProgressService
 
     private void UpdateValues()
     {
-        Dispatcher.UIThread.Post(() =>
+        if (_isUpdating)
         {
-            if (_isUpdating)
+            return;
+        }
+
+        _isUpdating = true;
+        var needValue = (uint)_items.Sum(x => x.NeedValue);
+        var currentValue = (uint)_items.Sum(x => x.CurrentValue);
+
+        if (currentValue >= needValue)
+        {
+            foreach (var item in _items)
             {
-                return;
+                item.PropertyChanged -= OnCurrentValueChanged;
             }
 
-            _isUpdating = true;
-            var needValue = (uint)_items.Sum(x => x.NeedValue);
-            var currentValue = (uint)_items.Sum(x => x.CurrentValue);
+            _items.Clear();
+            NeedValue = 0;
+            CurrentValue = 0;
+        }
+        else
+        {
+            NeedValue = needValue;
+            CurrentValue = currentValue;
+        }
 
-            if (currentValue >= needValue)
-            {
-                foreach (var item in _items)
-                {
-                    item.PropertyChanged -= OnCurrentValueChanged;
-                }
-
-                _items.Clear();
-                NeedValue = 0;
-                CurrentValue = 0;
-            }
-            else
-            {
-                NeedValue = needValue;
-                CurrentValue = currentValue;
-            }
-
-            _isUpdating = false;
-        });
+        _isUpdating = false;
     }
 }
