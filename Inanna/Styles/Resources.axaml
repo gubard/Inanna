@@ -5,4 +5,5 @@
 >
   <Thickness x:Key="ExpanderContentPadding">0</Thickness>
   <s:Double x:Key="LineHeight">43.0</s:Double>
+  <s:Double x:Key="LineWidth">200.0</s:Double>
 </ResourceDictionary>
