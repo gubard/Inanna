@@ -5,6 +5,7 @@ using Avalonia.Threading;
 using Gaia.Helpers;
 using Gaia.Models;
 using Inanna.Helpers;
+using Inanna.Services;
 
 namespace Inanna.Models;
 
@@ -504,5 +505,13 @@ public abstract class ViewModelBase : PropertyValidator
         }
 
         await task;
+    }
+
+    public ConfiguredValueTaskAwaitable SaveAssignedPropertyValidatorsAsync(CancellationToken ct)
+    {
+        return TaskHelper.WhenAllAsync(
+            AssignedPropertyValidators.OfType<ISave>().Select(x => x.SaveAsync(ct)).ToArray(),
+            ct
+        );
     }
 }

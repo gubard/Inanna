@@ -75,6 +75,9 @@ public abstract class PropertyValidator : ObservableObject, IPropertyValidator
         return errors.ToArray();
     }
 
+    protected IEnumerable<IPropertyValidator> AssignedPropertyValidators =>
+        _assignedPropertyValidators;
+
     protected T AddAssignedPropertyValidator<T>(T assignedPropertyValidator)
         where T : IPropertyValidator
     {
