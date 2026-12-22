@@ -14,4 +14,8 @@
   <Style Selector="TimePicker /template/ TextBlock#PART_MinuteTextBlock">
     <Setter Property="VerticalAlignment" Value="Center" />
   </Style>
+
+  <Style Selector="TimePicker.m15">
+    <Setter Property="MinuteIncrement" Value="15" />
+  </Style>
 </Styles>
