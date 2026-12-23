@@ -9,13 +9,13 @@
     <StackPanel Orientation="Horizontal">
       <TextBox />
       <TextBox Classes="password" />
-      <TextBox >
+      <TextBox>
         <TextBox.InnerRightContent>
           <Button Content="{m:SymbolIcon}" />
         </TextBox.InnerRightContent>
       </TextBox>
       <NumericUpDown />
-      <NumericUpDown >
+      <NumericUpDown>
         <NumericUpDown.InnerRightContent>
           <Button Content="{m:SymbolIcon}" />
         </NumericUpDown.InnerRightContent>
@@ -103,5 +103,11 @@
 
   <Style Selector="TextBox:hide-password">
     <Setter Property="PasswordChar" Value="{x:Static s:Char.MinValue}" />
+  </Style>
+
+  <Style Selector="TextBox Button">
+    <Setter Property="Background" Value="Transparent" />
+    <Setter Property="BorderThickness" Value="0" />
+    <Setter Property="Padding" Value="0" />
   </Style>
 </Styles>

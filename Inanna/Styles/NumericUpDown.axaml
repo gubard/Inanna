@@ -12,4 +12,14 @@
     <Setter Property="ShowButtonSpinner" Value="False" />
     <Setter Property="MinHeight" Value="{DynamicResource LineHeight}" />
   </Style>
+
+  <Style Selector="NumericUpDown /template/ TextBox#PART_TextBox">
+    <Setter Property="Margin" Value="0" />
+  </Style>
+
+  <Style Selector="NumericUpDown Button">
+    <Setter Property="Background" Value="Transparent" />
+    <Setter Property="BorderThickness" Value="0" />
+    <Setter Property="Padding" Value="0" />
+  </Style>
 </Styles>
