@@ -9,7 +9,17 @@
     <StackPanel Orientation="Horizontal">
       <TextBox />
       <TextBox Classes="password" />
+      <TextBox >
+        <TextBox.InnerRightContent>
+          <Button Content="{m:SymbolIcon}" />
+        </TextBox.InnerRightContent>
+      </TextBox>
       <NumericUpDown />
+      <NumericUpDown >
+        <NumericUpDown.InnerRightContent>
+          <Button Content="{m:SymbolIcon}" />
+        </NumericUpDown.InnerRightContent>
+      </NumericUpDown>
     </StackPanel>
   </Design.PreviewWith>
 
