@@ -9,6 +9,7 @@
     <StackPanel Orientation="Horizontal">
       <TextBox />
       <TextBox Classes="password" />
+      <NumericUpDown />
     </StackPanel>
   </Design.PreviewWith>
 
