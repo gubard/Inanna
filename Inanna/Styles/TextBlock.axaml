@@ -37,4 +37,8 @@
   <Style Selector="TextBlock.error">
     <Setter Property="Foreground" Value="{DynamicResource SystemErrorTextColor}" />
   </Style>
+
+  <Style Selector="TextBlock.disabled">
+    <Setter Property="Foreground" Value="{DynamicResource ButtonForegroundDisabled}" />
+  </Style>
 </Styles>
