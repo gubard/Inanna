@@ -48,28 +48,14 @@ public abstract class ViewModelBase : PropertyValidator
         Dispatcher.UIThread.Post(action, DispatcherPriority.Background);
     }
 
-    protected void WrapCommand(
+    protected ConfiguredValueTaskAwaitable WrapCommandAsync(
         Action action,
+        CancellationToken ct,
         bool isIgnoreErrors = false,
         bool isStartExecute = true
     )
     {
-        if (isStartExecute)
-        {
-            StartExecute();
-        }
-
-        if (HasErrors && !isIgnoreErrors)
-        {
-            Services.NotificationService.ShowNotification(
-                GetLang("PropertyValidationErrors").DispatchToNotification(),
-                NotificationType.Warning
-            );
-
-            return;
-        }
-
-        Services.SafeExecuteWrapper.Execute(action);
+        return WrapCommandCore(action, ct, isIgnoreErrors, isStartExecute).ConfigureAwait(false);
     }
 
     protected ConfiguredValueTaskAwaitable WrapCommandAsync(
@@ -94,9 +80,19 @@ public abstract class ViewModelBase : PropertyValidator
         bool isStartExecute = true
     )
     {
+        return WrapCommandCore(func, ct, isIgnoreErrors, isStartExecute).ConfigureAwait(false);
+    }
+
+    protected async ValueTask WrapCommandCore(
+        Func<ConfiguredValueTaskAwaitable> func,
+        CancellationToken ct,
+        bool isIgnoreErrors = false,
+        bool isStartExecute = true
+    )
+    {
         if (isStartExecute)
         {
-            StartExecute();
+            await StartExecuteAsync(ct);
         }
 
         if (HasErrors && !isIgnoreErrors)
@@ -106,10 +102,10 @@ public abstract class ViewModelBase : PropertyValidator
                 NotificationType.Warning
             );
 
-            return TaskHelper.ConfiguredCompletedTask;
+            return;
         }
 
-        return Services.SafeExecuteWrapper.ExecuteAsync(func, ct);
+        await Services.SafeExecuteWrapper.ExecuteAsync(func, ct);
     }
 
     protected ConfiguredValueTaskAwaitable WrapCommandAsync(
@@ -126,7 +122,12 @@ public abstract class ViewModelBase : PropertyValidator
         CancellationToken ct
     )
     {
-        StartExecute();
+        return WrapCommandCore(func, ct).ConfigureAwait(false);
+    }
+
+    protected async ValueTask WrapCommandCore(Func<ValueTask<Result>> func, CancellationToken ct)
+    {
+        await StartExecuteAsync(ct);
 
         if (HasErrors)
         {
@@ -135,18 +136,23 @@ public abstract class ViewModelBase : PropertyValidator
                 NotificationType.Warning
             );
 
-            return TaskHelper.ConfiguredCompletedTask;
+            return;
         }
 
-        return Services.SafeExecuteWrapper.ExecuteAsync(
+        await Services.SafeExecuteWrapper.ExecuteAsync(
             () => func.Invoke().ConfigureAwait(false),
             ct
         );
     }
 
-    protected void WrapCommand(Func<Result> func)
+    protected ConfiguredValueTaskAwaitable WrapCommandAsync(Func<Result> func)
     {
-        StartExecute();
+        return WrapCommandCore(func).ConfigureAwait(false);
+    }
+
+    private async ValueTask WrapCommandCore(Func<Result> func)
+    {
+        await StartExecuteAsync(CancellationToken.None);
 
         if (HasErrors)
         {
@@ -360,6 +366,31 @@ public abstract class ViewModelBase : PropertyValidator
         return files[0];
     }
 
+    private async ValueTask WrapCommandCore(
+        Action action,
+        CancellationToken ct,
+        bool isIgnoreErrors = false,
+        bool isStartExecute = true
+    )
+    {
+        if (isStartExecute)
+        {
+            await StartExecuteAsync(ct);
+        }
+
+        if (HasErrors && !isIgnoreErrors)
+        {
+            Services.NotificationService.ShowNotification(
+                GetLang("PropertyValidationErrors").DispatchToNotification(),
+                NotificationType.Warning
+            );
+
+            return;
+        }
+
+        Services.SafeExecuteWrapper.Execute(action);
+    }
+
     private async ValueTask<IReadOnlyList<IStorageFile>> OpenFilesPickerCore(
         Uri? suggestedStartLocation,
         IReadOnlyList<FilePickerFileType>? filter,
@@ -484,7 +515,7 @@ public abstract class ViewModelBase : PropertyValidator
         bool isBackground = false
     )
     {
-        StartExecute();
+        await StartExecuteAsync(ct);
 
         if (HasErrors)
         {

@@ -45,20 +45,23 @@ public sealed partial class LinearBarcodeGeneratorViewModel : ViewModelBase
     private readonly ILinearBarcodeSerializerFactory _factory;
 
     [RelayCommand]
-    private void GenerateBarcode()
+    private async Task GenerateBarcodeAsync(CancellationToken ct)
     {
-        WrapCommand(() =>
-        {
-            var serializer = _factory.Create(SelectedBarcode);
-            var bytes = serializer.Serialize(Text);
-            Barcode.SetBarcode(bytes.ToArray());
-
-            Dispatcher.UIThread.Post(() =>
+        await WrapCommandAsync(
+            () =>
             {
-                Barcode.BottomText = IsShowBottomText ? Text : string.Empty;
-                Barcode.TopText = IsShowTopText ? SelectedBarcode : string.Empty;
-                Barcode.BarWidth = serializer.BarWidth;
-            });
-        });
+                var serializer = _factory.Create(SelectedBarcode);
+                var bytes = serializer.Serialize(Text);
+                Barcode.SetBarcode(bytes.ToArray());
+
+                Dispatcher.UIThread.Post(() =>
+                {
+                    Barcode.BottomText = IsShowBottomText ? Text : string.Empty;
+                    Barcode.TopText = IsShowTopText ? SelectedBarcode : string.Empty;
+                    Barcode.BarWidth = serializer.BarWidth;
+                });
+            },
+            ct
+        );
     }
 }
