@@ -9,6 +9,11 @@ public sealed class HasFlagConverter : IValueConverter
 
     public object? Convert(object? value, Type targetType, object? parameter, CultureInfo culture)
     {
+        if (value is null)
+        {
+            return false;
+        }
+
         var flags = System.Convert.ToUInt64(value);
         var flag = System.Convert.ToUInt64(parameter);
 
@@ -32,6 +37,11 @@ public sealed class NotHasFlagConverter : IValueConverter
 
     public object? Convert(object? value, Type targetType, object? parameter, CultureInfo culture)
     {
+        if (value is null)
+        {
+            return false;
+        }
+
         var flags = System.Convert.ToUInt64(value);
         var flag = System.Convert.ToUInt64(parameter);
 
