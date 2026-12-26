@@ -21,14 +21,12 @@ public sealed class ItemMutationService : IItemMutationService
         IDialogService dialogService,
         IAppResourceService appResourceService,
         IInannaViewModelFactory factory,
-        ISafeExecuteWrapper safeExecuteWrapper,
         ICommandFactory commandFactory
     )
     {
         _dialogService = dialogService;
         _appResourceService = appResourceService;
         _factory = factory;
-        _safeExecuteWrapper = safeExecuteWrapper;
         _commandFactory = commandFactory;
     }
 
@@ -45,7 +43,6 @@ public sealed class ItemMutationService : IItemMutationService
     private readonly IDialogService _dialogService;
     private readonly IAppResourceService _appResourceService;
     private readonly IInannaViewModelFactory _factory;
-    private readonly ISafeExecuteWrapper _safeExecuteWrapper;
     private readonly ICommandFactory _commandFactory;
 
     private async ValueTask<ChangeOrderParameters<T>?> ShowChangeOrderCore<T>(

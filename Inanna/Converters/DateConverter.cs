@@ -35,7 +35,7 @@ public sealed class SometimeAroundNowWithoutYearConverter : IValueConverter
         return min <= now && max >= now;
     }
 
-    public object? ConvertBack(
+    public object ConvertBack(
         object? value,
         Type targetType,
         object? parameter,
@@ -90,7 +90,7 @@ public sealed class IsTodayWithoutYearConverter : IValueConverter
         return value;
     }
 
-    public object? ConvertBack(
+    public object ConvertBack(
         object? value,
         Type targetType,
         object? parameter,
@@ -120,7 +120,7 @@ public sealed class IsTodayConverter : IValueConverter
         return value;
     }
 
-    public object? ConvertBack(
+    public object ConvertBack(
         object? value,
         Type targetType,
         object? parameter,

@@ -1,13 +1,10 @@
 ﻿using Avalonia.Collections;
-using CommunityToolkit.Mvvm.Input;
-using Gaia.Helpers;
 using Gaia.Models;
 using Inanna.Models;
-using Inanna.Services;
 
 namespace Inanna.Ui;
 
-public sealed partial class ValidationErrorsViewModel : ViewModelBase
+public sealed class ValidationErrorsViewModel : ViewModelBase
 {
     public ValidationErrorsViewModel(
         ViewModelServices services,

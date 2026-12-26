@@ -18,8 +18,9 @@ public sealed class DaysOfYearSelectorControl : TemplatedControl
         );
 
     public static readonly DirectProperty<DaysOfYearSelectorControl, IEnumerable> ItemsProperty =
-        AvaloniaProperty.RegisterDirect<DaysOfYearSelectorControl, IEnumerable>(nameof(Items), x =>
-            x._items
+        AvaloniaProperty.RegisterDirect<DaysOfYearSelectorControl, IEnumerable>(
+            nameof(Items),
+            x => x._items
         );
 
     private readonly FrozenDictionary<Month, IntegersSelectorControl> _items;
@@ -36,7 +37,7 @@ public sealed class DaysOfYearSelectorControl : TemplatedControl
             var month = months.Span[index];
             var list = new AvaloniaList<int>();
 
-            list.CollectionChanged += (_, e) =>
+            list.CollectionChanged += (_, _) =>
             {
                 if (_list is null)
                 {

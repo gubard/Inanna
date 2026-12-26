@@ -18,7 +18,7 @@ public sealed class AnyOfConverter : IValueConverter
         return enumerable.OfType<object>().Any(x => x.Equals(value));
     }
 
-    public object? ConvertBack(
+    public object ConvertBack(
         object? value,
         Type targetType,
         object? parameter,
@@ -33,7 +33,7 @@ public sealed class IsValueConverter : IValueConverter
 {
     public static readonly IsValueConverter Instance = new();
 
-    public object? Convert(object? value, Type targetType, object? parameter, CultureInfo culture)
+    public object Convert(object? value, Type targetType, object? parameter, CultureInfo culture)
     {
         if (value is null)
         {
@@ -43,7 +43,7 @@ public sealed class IsValueConverter : IValueConverter
         return value.Equals(parameter);
     }
 
-    public object? ConvertBack(
+    public object ConvertBack(
         object? value,
         Type targetType,
         object? parameter,
@@ -68,7 +68,7 @@ public sealed class IsNotValueConverter : IValueConverter
         return !value.Equals(parameter);
     }
 
-    public object? ConvertBack(
+    public object ConvertBack(
         object? value,
         Type targetType,
         object? parameter,

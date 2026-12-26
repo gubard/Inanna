@@ -23,7 +23,7 @@ public sealed class Int32MoreThenConverter : IValueConverter
         return x > y;
     }
 
-    public object? ConvertBack(
+    public object ConvertBack(
         object? value,
         Type targetType,
         object? parameter,
@@ -69,7 +69,7 @@ public sealed class Int32MoreThanConverter : IValueConverter
         return number > value2;
     }
 
-    public object? ConvertBack(
+    public object ConvertBack(
         object? value,
         Type targetType,
         object? parameter,

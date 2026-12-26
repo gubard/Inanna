@@ -4,7 +4,6 @@ using Avalonia.Interactivity;
 using Avalonia.Threading;
 using Avalonia.VisualTree;
 using Gaia.Helpers;
-using Gaia.Models;
 
 namespace Inanna.Ui;
 

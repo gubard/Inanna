@@ -15,7 +15,7 @@ public sealed class HasFlagConverter : IValueConverter
         return (flags & flag) == flag;
     }
 
-    public object? ConvertBack(
+    public object ConvertBack(
         object? value,
         Type targetType,
         object? parameter,
@@ -38,7 +38,7 @@ public sealed class NotHasFlagConverter : IValueConverter
         return (flags & flag) != flag;
     }
 
-    public object? ConvertBack(
+    public object ConvertBack(
         object? value,
         Type targetType,
         object? parameter,

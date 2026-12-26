@@ -54,7 +54,7 @@ public sealed class IsNullOrWhiteSpaceConverter : IValueConverter
         return str.IsNullOrWhiteSpace();
     }
 
-    public object? ConvertBack(
+    public object ConvertBack(
         object? value,
         Type targetType,
         object? parameter,
@@ -79,7 +79,7 @@ public sealed class IsNotNullOrWhiteSpaceConverter : IValueConverter
         return !str.IsNullOrWhiteSpace();
     }
 
-    public object? ConvertBack(
+    public object ConvertBack(
         object? value,
         Type targetType,
         object? parameter,

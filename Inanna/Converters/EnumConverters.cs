@@ -50,7 +50,7 @@ public sealed class EnumValueToValuesConverter : IValueConverter
         return EnumHelper.GetValues(e.GetType());
     }
 
-    public object? ConvertBack(
+    public object ConvertBack(
         object? value,
         Type targetType,
         object? parameter,
@@ -122,7 +122,7 @@ public sealed class EnumLocalizationConverter : IValueConverter
         return resource;
     }
 
-    public object? ConvertBack(
+    public object ConvertBack(
         object? value,
         Type targetType,
         object? parameter,

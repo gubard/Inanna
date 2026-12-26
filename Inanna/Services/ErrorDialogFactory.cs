@@ -1,6 +1,5 @@
 ﻿using Gaia.Models;
 using Gaia.Services;
-using Inanna.Models;
 
 namespace Inanna.Services;
 
