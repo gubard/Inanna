@@ -178,17 +178,15 @@ public static class BitmapExtension
                 AlphaFormat.Premul
             );
 
-            using (var fb = resultBitmap.Lock())
-            {
-                var dstPtr = (byte*)fb.Address;
-                var rowBytes = fb.RowBytes;
+            using var fb = resultBitmap.Lock();
+            var dstPtr = (byte*)fb.Address;
+            var rowBytes = fb.RowBytes;
 
-                fixed (byte* resPtr = resultData)
+            fixed (byte* resPtr = resultData)
+            {
+                for (var y = 0; y < height; y++)
                 {
-                    for (var y = 0; y < height; y++)
-                    {
-                        Unsafe.CopyBlock(dstPtr + y * rowBytes, resPtr + y * stride, (uint)stride);
-                    }
+                    Unsafe.CopyBlock(dstPtr + y * rowBytes, resPtr + y * stride, (uint)stride);
                 }
             }
 
@@ -255,9 +253,9 @@ public static class BitmapExtension
     public static Bitmap Rotate(this Bitmap source, int angleDegrees)
     {
         // For 90 or 270 degree flips, swap width and height
-        var is90or270 = Math.Abs(angleDegrees % 180) == 90;
-        var targetWidth = is90or270 ? (int)source.Size.Height : (int)source.Size.Width;
-        var targetHeight = is90or270 ? (int)source.Size.Width : (int)source.Size.Height;
+        var is90Or270 = Math.Abs(angleDegrees % 180) == 90;
+        var targetWidth = is90Or270 ? (int)source.Size.Height : (int)source.Size.Width;
+        var targetHeight = is90Or270 ? (int)source.Size.Width : (int)source.Size.Height;
 
         var targetSize = new PixelSize(targetWidth, targetHeight);
 
