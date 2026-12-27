@@ -47,6 +47,10 @@
     </Setter>
   </Style>
 
+  <Style Selector="TextBox.text-wrap">
+    <Setter Property="TextWrapping" Value="Wrap" />
+  </Style>
+
   <Style Selector="TextBox.disabled">
     <Setter Property="Foreground" Value="{DynamicResource ButtonForegroundDisabled}" />
   </Style>
