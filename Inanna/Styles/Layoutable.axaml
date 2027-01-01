@@ -9,6 +9,10 @@
     <Setter Property="VerticalAlignment" Value="Center" />
   </Style>
 
+  <Style Selector=":is(Layoutable).w-line">
+    <Setter Property="Width" Value="{DynamicResource LineWidth}" />
+  </Style>
+
   <Style Selector=":is(Layoutable).align-vertical-center">
     <Setter Property="VerticalAlignment" Value="Center" />
   </Style>
